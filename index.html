@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="count">0</h1>
+    <button onclick="start()">Start</button>
+    <button onclick="stop()">Stop</button>
+    <button onclick="reset()">Reset</button>
+    <script>
+        var count=0;
+        let time=null;
+        function start(){
+            if(time) return;
+            time=setInterval(function(){
+                count++;
+                document.getElementById("count").innerHTML=count;
+            },1000)
+        }
+        function stop(){
+            clearInterval(time);
+            time=null;
+        }
+        function reset(){
+            count=0;
+            document.getElementById("count").innerHTML=0;
+        }
+    </script>
+</body>
+</html>
